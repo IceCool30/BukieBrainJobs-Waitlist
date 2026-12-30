@@ -1,0 +1,10 @@
+export const LAUNCH_AT = "2027-03-25T00:00:00+01:00";
+export const FIRST_WAVE = ["Abuja","Calabar","Lagos","Port Harcourt","Uyo"];
+export const CAPITAL_CITIES = ["Abuja","Umuahia","Yola","Uyo","Awka","Bauchi","Yenagoa","Makurdi","Maiduguri","Calabar","Asaba","Abakaliki","Benin City","Ado Ekiti","Enugu","Gombe","Owerri","Dutse","Kaduna","Kano","Katsina","Birnin Kebbi","Lokoja","Ilorin","Ikeja","Lagos","Lafia","Minna","Abeokuta","Akure","Osogbo","Ibadan","Jos","Port Harcourt","Sokoto","Jalingo","Damaturu","Gusau"];
+// Lagos State capital is Ikeja. Lagos city kept because first-wave launch city named by owner.
+export function normalizePhone(v:string){const d=v.replace(/\D/g,""); if(d.startsWith("234")&&d.length===13)return "+"+d; if(d.startsWith("0")&&d.length===11)return "+234"+d.slice(1); if(d.length===10)return "+234"+d; return "";}
+export function normalizeEmail(v:string){return v.trim().toLowerCase();}
+export type WaitlistInput={name:string;phone:string;email:string;role:string;city:string;need:string;area?:string;consent:boolean;website?:string};
+export function validate(x:WaitlistInput){const e:string[]=[]; if(x.name.trim().length<2)e.push("Enter your full name."); if(!normalizePhone(x.phone))e.push("Enter a valid Nigerian phone number."); if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(x.email)))e.push("Enter a valid email address."); if(!["customer","brainworker"].includes(x.role))e.push("Choose Customer or BrainWorker."); if(!CAPITAL_CITIES.includes(x.city))e.push("Choose your capital city."); if(x.need.trim().length<2)e.push("Tell us the help or trade."); if(!x.consent)e.push("Agree to launch contact before joining."); if(x.website)e.push("Submission blocked."); return e;}
+export function countdown(now=Date.now()){const diff=Math.max(0,Date.parse(LAUNCH_AT)-now);return{days:Math.floor(diff/864e5),hours:Math.floor(diff/36e5)%24,minutes:Math.floor(diff/6e4)%60,seconds:Math.floor(diff/1e3)%60};}
+export function attribution(search:string){const q=new URLSearchParams(search);return{utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",ref:q.get("ref")||""};}
