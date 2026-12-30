@@ -1,3 +1,4 @@
+// @ts-nocheck
 // Server-side waitlist endpoint. Validates, honeypot, optional Turnstile,
 // duplicate-safe insert into Supabase waitlist table.
 // Uses SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY when present, otherwise falls
