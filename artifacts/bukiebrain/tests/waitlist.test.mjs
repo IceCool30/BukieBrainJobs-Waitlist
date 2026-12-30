@@ -11,5 +11,6 @@ import assert2 from "node:assert";
 import fs2 from "node:fs";
 const css2=fs2.readFileSync(new URL("../src/waitlist.css",import.meta.url),"utf8");
 assert2.match(css2,/@media\(min-width:901px\)/);
-assert2.match(css2,/grid-template-areas:"badge benefit"/);
+assert2.match(css2,/grid-template-areas:"badge \."/);
 console.log("desktop-only placement present, mobile rules untouched by construction");
+test('join section immediately below profile previews',()=>{const p=fs.readFileSync(new URL('../src/pages/WaitlistPage.tsx',import.meta.url),'utf8');assert.ok(p.indexOf('queuepreview')<p.indexOf('Join the Future of Work'));assert.ok(p.indexOf('Join the Future of Work')<p.indexOf('benefitcard'));assert.ok(p.indexOf('Join the Future of Work')<p.indexOf('How it works'));});
