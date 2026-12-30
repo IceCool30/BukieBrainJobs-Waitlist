@@ -70,3 +70,17 @@ footer nav{gap:36px}
 .cookie>div{margin:0}
 }
 @media(min-width:901px) and (max-width:1100px){.heroin{column-gap:44px}.join{gap:44px}.section{padding-inline:32px}.hero{padding-inline:32px;min-height:780px}.benefitcard{right:32px;width:360px;top:272px}.heroin>h1{max-width:480px}.heroin>.lead{max-width:440px}}
+
+/* Bolder text visibility pass 2026-12-30. One block, revert this commit to undo. */
+body{font-weight:500}
+p,li,.lead,.side>p,.benefitcard p,.step p,.feature p,.voices article>p,.faqitem p,.citypick p,.cookie p,.overlay p,.built{font-weight:600}
+h2,h3,h4,.benefitcard h4,.step h4,.feature h4,.voices h4,.overlay h3,.overlay h4{font-weight:800}
+label,legend,.formcard label{font-weight:800}
+input,select,textarea{font-weight:600}
+input::placeholder,textarea::placeholder{font-weight:600;opacity:.85}
+button,.heroform button,.claim,.final button,.roles button,.citychips button,.faqitem button,.share,.benefitcard button,.cookie button{font-weight:900}
+.nav a,footer nav a{font-weight:700}
+footer p,footer small{font-weight:600}
+small,.center small,.side>small,.step small,.dynamic small,.queuepreview small,.slots,.founding,.status,.lock,.consent{font-weight:700}
+.consent{font-weight:600!important}
+.social p,.queuepreview p{font-weight:700}
