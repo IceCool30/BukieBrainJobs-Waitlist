@@ -13,6 +13,7 @@ function Router() {
     <Switch>
       <Route path="/" component={WaitlistPage} />
       <Route path="/admin" component={AdminPage} />
+      <Route path="/reset-password" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
   );
