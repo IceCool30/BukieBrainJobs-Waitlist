@@ -1,5 +1,10 @@
 // Server-side waitlist endpoint. Validates, honeypot, optional Turnstile,
-// duplicate-safe insert into Supabase waitlist table via service role.
+// duplicate-safe insert into Supabase waitlist table.
+// Uses SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY when present, otherwise falls
+// back to the existing VITE_SUPABASE_URL/VITE_SUPABASE_ANON_KEY env vars
+// (anon insert subject to RLS). Turnstile is skipped when no secret is set.
+declare const process: { env: Record<string, string | undefined> };
+const URLSearchParamsCtor = (globalThis as any).URLSearchParams;
 const hits = new Map<string, number[]>();
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -18,11 +23,12 @@ export default async function handler(req: any, res: any) {
   if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || phone.length < 10 || !city || !b.consent_at)
     return res.status(400).json({ error: "Check your details and try again." });
   if (process.env.TURNSTILE_SECRET_KEY) {
-    const f = new URLSearchParams({ secret: process.env.TURNSTILE_SECRET_KEY, response: String(b.turnstileToken || ""), remoteip: ip });
-    const t = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f }).then(r => r.json()).catch(() => null);
+    const f = new URLSearchParamsCtor({ secret: process.env.TURNSTILE_SECRET_KEY, response: String(b.turnstileToken || "") });
+    const t = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f }).then((x) => x.json()).catch(() => null);
     if (!t?.success) return res.status(400).json({ error: "Verification failed. Try again." });
   }
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY;
   if (!url || !key) return res.status(503).json({ error: "Waitlist is not configured yet." });
   const referral_code = "BBJ-" + Math.random().toString(36).slice(2, 8).toUpperCase();
   const row = { full_name: name, phone, email, location: city, role,
